@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile | MyDiary</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(to right, #e0f7fa, #fffde7);
+      color: #333;
+      min-height: 100vh;
+      padding-bottom: 100px;
+    }
+
+    nav {
+      background-color: #0097a7;
+      padding: 16px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+    }
+
+    .nav-links a {
+      margin-left: 20px;
+      color: white;
+      text-decoration: none;
+      font-size: 18px;
+    }
+
+    .nav-links a:hover {
+      color: #ffd54f;
+    }
+
+    .profile-container {
+      max-width: 600px;
+      margin: 40px auto;
+      background-color: white;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .profile-container h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #006064;
+    }
+
+    .profile-field {
+      margin-bottom: 15px;
+    }
+
+    .profile-field label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .profile-field input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    .profile-actions {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .profile-actions button {
+      padding: 10px 20px;
+      background-color: #0097a7;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .profile-actions button:hover {
+      background-color: #007c91;
+    }
+
+    footer {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      background-color: #004d40;
+      color: #eee;
+      text-align: center;
+      padding: 10px;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo"><em>📘 MyDiary</em></div>
+    <div class="nav-links">
+      <a href="weeklyhomepage1.html">Home</a>
+      <a href="saveddairy.html">Weekly Diary(Saved)</a>
+
+      <a href="ALOGINFORM.html">Logout</a>
+    </div>
+  </nav>
+
+  <div class="profile-container">
+    <h2>My Profile</h2>
+    <div class="profile-field">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" placeholder="John Doe" />
+    </div>
+    <div class="profile-field">
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="john@example.com" />
+    </div>
+    <div class="profile-field">
+      <label for="bio">Bio</label>
+      <input type="text" id="bio" placeholder="Loves journaling and coffee." />
+    </div>
+    <div class="profile-actions">
+      <button>Save Changes</button>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2025 MyDiary. All rights reserved.
+  </footer>
+</body>
+</html>

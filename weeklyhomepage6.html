@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Home | Weekly Diary</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body.light-mode {
+      background: linear-gradient(to right, #e0f7fa, #fffde7);
+      color: #333;
+    }
+
+    body.dark-mode {
+      background: linear-gradient(to right, #263238, #212121);
+      color: #f0f0f0;
+    }
+
+    nav {
+      background-color: #006064;
+      padding: 16px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+    }
+
+    .toggle-container button {
+      background: none;
+      border: 1px solid white;
+      padding: 6px 12px;
+      color: white;
+      cursor: pointer;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    .nav-links a {
+      margin-left: 20px;
+      color: white;
+      text-decoration: none;
+      font-size: 22px;
+    }
+
+    .nav-links a:hover {
+      color: #ffd54f;
+    }
+
+    .hero {
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      color: #006064;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+    }
+
+    .hero a {
+      padding: 12px 24px;
+      background-color: #006064;
+      color: white;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 16px;
+    }
+
+    .calendar-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 40px 0;
+    }
+
+    .calendar {
+      width: 360px;
+      background-color: #fff;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .month-header {
+      background-color: #4CAF50;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      font-size: 22px;
+    }
+
+    .weekdays, .days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+    }
+
+    .weekdays div {
+      background-color: #ddd;
+      padding: 10px 0;
+      font-weight: bold;
+    }
+
+    .days div {
+      padding: 15px 0;
+      border: 1px solid #eee;
+    }
+
+    .blank {
+      background-color: transparent;
+      border: none;
+    }
+
+    .days div:hover {
+      background-color: #f1f1f1;
+      cursor: pointer;
+    }
+
+    .today {
+      background-color: #4CAF50;
+      color: white;
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+button, .date-box-link > div {
+  transition: all 0.3s ease;
+}
+
+.date-box-link > div:hover {
+  background-color: #b2ebf2;
+  transform: scale(1.05);
+}
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background-color: #006064;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 30px;
+      color: white;
+      z-index: 1000;
+    }
+
+    .bottom-nav .nav-links a {
+      margin-left: 20px;
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+    }
+       .date-box-link {
+  text-decoration: none;     /* removes underline */
+  color: inherit;            /* keeps text color consistent */
+  display: block;            /* makes the link fill the box */
+}
+
+.date-box-link > div {
+  padding: 15px 0;
+  border: 1px solid #eee;
+  text-align: center;
+}
+  .calendar-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* align at the top */
+  margin-top: 10px;         /* small margin from top */
+  margin-bottom: 40px;      /* keep space below */
+  min-height: 300px;        /* optional: gives breathing room */
+}
+   .hero {
+  padding: 40px 20px 10px; /* top padding smaller */
+  text-align: center;
+}
+.hero {
+  background: linear-gradient(to right, #b2ebf2, #fff9c4);
+  border-radius: 12px;
+  margin: 20px;
+}
+body.dark-mode .calendar {
+  background-color: #37474f;
+  color: white;
+}
+
+body.dark-mode .days div,
+body.dark-mode .weekdays div {
+  background-color: #455a64;
+  border-color: #607d8b;
+}
+
+body.dark-mode .today {
+  background-color: #ffab00;
+  color: black;
+}
+@keyframes fadeInUp {
+  0% {opacity: 0; transform: translateY(20px);}
+  100% {opacity: 1; transform: translateY(0);}
+}
+
+.calendar {
+  animation: fadeInUp 1s ease;
+}
+    body.light-mode {
+  background-image: url('https://www.transparenttextures.com/patterns/white-wall-3.png');
+  background-repeat: repeat;
+}
+    body.dark-mode {
+  background-image: url('https://www.transparenttextures.com/patterns/dark-mosaic.png');
+}
+
+
+
+  </style>
+</head>
+<body class="light-mode">
+  <nav>
+    <div class="logo"><em>📘 MyDiary</em></div>
+    <div class="toggle-container">
+      <button id="modeToggle">🌙 Dark Mode</button>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <h1>🗓️ A New Month, A New Chapter</h1>
+    <em><p>✨ "Small moments. Big memories. Start writing.".</p></em>
+  </section>
+
+  <!-- Calendar centered -->
+  <div class="calendar-wrapper">
+    <div class="calendar">
+<div class="month-header" style="display: flex; justify-content: space-between; align-items: center; padding: 15px;">
+  <a href="weeklyhomepage5.html" style="color: white; text-decoration: none; font-size: 20px;">←</a>
+  <span>June 2025</span>
+  <a href="weeklyhomepage7.html" style="color: white; text-decoration: none; font-size: 20px;">→</a>
+</div>
+
+      <div class="weekdays">
+        <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+      </div>
+
+      <div class="days">
+        <a href="nextpage.html" class="date-box-link">
+<a href="nextpage.html?date=01-06-2025" class="date-box-link">
+  <div>1</div>
+</a>
+           
+<a href="nextpage.html?date=02-06-2025" class="date-box-link">
+  <div>2</div>
+</a>
+ 
+<a href="nextpage.html?date=03-06-2025" class="date-box-link">
+  <div>3</div>
+</a>
+  
+<a href="nextpage.html?date=04-06-2025" class="date-box-link">
+  <div>4</div>
+</a>
+ 
+<a href="nextpage.html?date=05-06-2025" class="date-box-link">
+  <div>5</div>
+</a>
+
+
+ <a href="nextpage.html?date=06-06-2025" class="date-box-link">
+  <div>6</div>
+</a>
+    
+<a href="nextpage.html?date=07-06-2025" class="date-box-link">
+  <div>7</div>
+</a>
+
+
+<a href="nextpage.html?date=08-06-2025" class="date-box-link">
+  <div>8</div>
+</a>
+
+<a href="nextpage.html?date=09-06-2025" class="date-box-link">
+  <div>9</div>
+</a>
+
+<a href="nextpage.html?date=10-06-2025" class="date-box-link">
+  <div>10</div>
+</a>
+
+<a href="nextpage.html?date=11-06-2025" class="date-box-link">
+  <div>11</div>
+</a>
+
+<a href="nextpage.html?date=12-06-2025" class="date-box-link">
+  <div>12</div>
+</a>
+
+<a href="nextpage.html?date=13-06-2025" class="date-box-link">
+  <div>13</div>
+</a>
+
+<a href="nextpage.html?date=14-06-2025" class="date-box-link">
+  <div>14</div>
+</a>
+
+<a href="nextpage.html?date=15-06-2025" class="date-box-link">
+  <div>15</div>
+</a>
+
+<a href="nextpage.html?date=16-06-2025" class="date-box-link">
+  <div>16</div>
+</a>
+
+<a href="nextpage.html?date=17-06-2025" class="date-box-link">
+  <div>17</div>
+</a>
+
+<a href="nextpage.html?date=18-06-2025" class="date-box-link">
+  <div>18</div>
+</a>
+
+<a href="nextpage.html?date=19-06-2025" class="date-box-link">
+  <div>19</div>
+</a>
+
+<a href="nextpage.html?date=20-06-2025" class="date-box-link">
+  <div>20</div>
+</a>
+
+<a href="nextpage.html?date=21-06-2025" class="date-box-link">
+  <div>21</div>
+</a>
+
+<a href="nextpage.html?date=22-06-2025" class="date-box-link">
+  <div>22</div>
+</a>
+
+<a href="nextpage.html?date=23-06-2025" class="date-box-link">
+  <div>23</div>
+</a>
+
+<a href="nextpage.html?date=24-06-2025" class="date-box-link">
+  <div>24</div>
+</a>
+
+<a href="nextpage.html?date=25-06-2025" class="date-box-link">
+  <div>25</div>
+</a>
+
+<a href="nextpage.html?date=26-06-2025" class="date-box-link">
+  <div>26</div>
+</a>
+
+<a href="nextpage.html?date=27-06-2025" class="date-box-link">
+  <div>27</div>
+</a>
+
+<a href="nextpage.html?date=28-06-2025" class="date-box-link">
+  <div>28</div>
+</a>
+
+<a href="nextpage.html?date=29-06-2025" class="date-box-link">
+  <div>29</div>
+</a>
+
+
+<a href="nextpage.html?date=30-06-2025" class="date-box-link">
+  <div>30</div>
+</a>
+     
+      </div>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <div class="logo">📘 MyDiary</div>
+    <div class="nav-links">
+      <b><a href="#">🏠Home</a></b>
+      <b><a href="saveddairy.html">📚 Weekly Diary(Saved)</a></b>
+      <b><a href="profile.html">👤Profile</a></b>
+      <b><a href="ALOGINFORM.html">🚪Logout</a></b>
+    </div>
+  </nav>
+
+  <script>
+    const toggleBtn = document.getElementById("modeToggle");
+    const body = document.body;
+
+    if (localStorage.getItem("mode") === "dark") {
+      body.classList.replace("light-mode", "dark-mode");
+      toggleBtn.textContent = "☀ Light Mode";
+    }
+
+    toggleBtn.addEventListener("click", () => {
+      body.classList.toggle("dark-mode");
+      body.classList.toggle("light-mode");
+
+      const isDark = body.classList.contains("dark-mode");
+      toggleBtn.textContent = isDark ? "☀ Light Mode" : "🌙 Dark Mode";
+      localStorage.setItem("mode", isDark ? "dark" : "light");
+    });
+  </script>
+</body>
+</html>

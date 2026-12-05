@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Saved Diary Entries</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-image: url('https://img.freepik.com/free-photo/top-view-brown-notebook-newspaper-gray-background_140725-141351.jpg?semt=ais_hybrid&w=740');
+      background-size: cover;
+    }456
+
+    .background-blur {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: inherit;
+      background-size: cover;
+      background-position: center;
+      filter: blur(4px);
+      z-index: -1;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 50px auto;
+      background-color: rgba(255, 255, 255, 0.75);
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+      backdrop-filter: blur(4px);
+    }
+
+    h1 {
+      text-align: center;
+      color: #4CAF50;
+      margin-bottom: 30px;
+    }
+
+    .entry {
+      border: 1px solid #ccc;
+      padding: 15px;
+      border-radius: 6px;
+      margin-bottom: 15px;
+      background-color: #fdfdfd;
+      transition: box-shadow 0.3s ease, transform 0.2s ease;
+    }
+
+    .entry:hover {
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+      transform: scale(1.01);
+    }
+
+    .entry h3 {
+      margin-top: 0;
+      color: #00695c;
+    }
+
+    .entry pre {
+      white-space: pre-wrap;
+      font-size: 15px;
+    }
+
+    .mood-icon {
+      font-size: 24px;
+    }
+
+    .action-btn, .back-link {
+      padding: 12px 28px;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.3s ease;
+    }
+
+    .action-btn {
+      background: linear-gradient(135deg, #F44336, #E53935);
+      color: white;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    }
+    
+
+    .action-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+      filter: brightness(1.05);
+    }
+
+    .back-link {
+      background: linear-gradient(135deg, #90A4AE, #78909C);
+      color: white;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    }
+
+    .back-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+      filter: brightness(1.05);
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        width: 90%;
+        padding: 20px;
+      }
+      .entry {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="background-blur"></div>
+
+  <div class="container">
+    <h1>📚 Saved Diary Entries</h1>
+
+    <div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
+      <a href="weeklyhomepage1.html" class="back-link">← Back to Calendar</a>
+      <button onclick="clearAllEntries()" class="action-btn">🗑 Clear All Entries</button>
+    </div>
+
+    <div id="entriesContainer"></div>
+  </div>
+
+  <script>
+    function clearAllEntries() {
+      if (confirm("Are you sure you want to delete all saved diary entries?")) {
+        Object.keys(localStorage).forEach(key => {
+          if (key.startsWith("dailyNotes_")) {
+            localStorage.removeItem(key);
+            localStorage.removeItem(key + "_mood");
+          }
+        });
+        location.reload();
+      }
+    }
+
+    const container = document.getElementById("entriesContainer");
+    let entriesCount = 0;
+
+    for (let key in localStorage) {
+      if (key.startsWith("dailyNotes_")) {
+        const value = localStorage.getItem(key);
+        const date = key.replace("dailyNotes_", "").replace(/_/g, "-");
+
+        const mood = localStorage.getItem(key + "_mood");
+        let moodEmoji = "";
+        switch (mood) {
+          case "happy": moodEmoji = "😊"; break;
+          case "neutral": moodEmoji = "😐"; break;
+          case "sad": moodEmoji = "😢"; break;
+          case "angry": moodEmoji = "😠"; break;
+          case "excited": moodEmoji = "🤩"; break;
+        }
+
+        const entryDiv = document.createElement("div");
+        entryDiv.className = "entry";
+        entryDiv.innerHTML = `
+          <div class="entry-header" style="display: flex; justify-content: space-between; align-items: center;">
+            <h3>📅 ${date}</h3>
+            ${moodEmoji ? `<span class="mood-icon">${moodEmoji}</span>` : ""}
+          </div>
+          <pre>${value}</pre>
+        `;
+
+        container.appendChild(entryDiv);
+        entriesCount++;
+      }
+    }
+
+    if (entriesCount === 0) {
+      container.innerHTML = "<p>No diary entries saved yet.</p>";
+    } else {
+      document.querySelector("h1").innerHTML += ` (${entriesCount})`;
+    }
+  </script>
+</body>
+</html>
